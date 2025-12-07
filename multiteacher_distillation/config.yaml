@@ -1,0 +1,102 @@
+# PAGET - Multi-teacher Distillation Configuration
+# Configure the paths required for dataset generation
+
+# Input data directories
+data:
+  # Base directory for H&E images
+  base_dir: "/path/to/your/data"
+  
+  # Path to Otsu threshold CSV file
+  otsu_csv: "/path/to/otsu.csv"
+
+# Teacher model configurations
+teachers:
+  # SegPath models (hierarchical multi-model ensemble)
+  segpath:
+    # Base directory for model files
+    modeldir: "/path/to/segpath/models"
+    
+    # Four-level biological hierarchy
+    # Each level contains cell types that override higher levels
+    hierarchy:
+      # Level 1 - Tissue Context
+      - ["sm", "tum"]
+      # Level 2 - Major Cell Categories
+      - ["leu", "endo", "rbc"]
+      # Level 3 - Leukocyte Subtypes
+      - ["lym", "pls", "mye"]
+      # Level 4 - Granulocyte Subtypes
+      - ["eos", "neu"]
+    
+    # Model information for each cell/tissue type
+    info:
+      - cell: "sm"
+        name: "Smooth Muscle"
+        color: [255, 122, 252]
+        path: ["sm_model.pth"]
+      
+      - cell: "tum"
+        name: "Epithelium"
+        color: [0, 121, 50]
+        path: ["tum_model.pth"]
+      
+      - cell: "leu"
+        name: "Leukocyte"
+        color: [252, 189, 3]
+        path: ["leu_model.pth"]
+      
+      - cell: "endo"
+        name: "Endothelium"
+        color: [59, 181, 255]
+        path: ["endo_model.pth"]
+      
+      - cell: "rbc"
+        name: "Red Blood Cells"
+        color: [240, 3, 20]
+        path: ["rbc_model.pth"]
+      
+      - cell: "lym"
+        name: "Lymphocyte"
+        color: [245, 255, 18]
+        path: ["lym_model.pth"]
+      
+      - cell: "pls"
+        name: "Plasma Cell"
+        color: [150, 15, 252]
+        path: ["pls_model.pth"]
+      
+      - cell: "mye"
+        name: "Myeloid Cell"
+        color: [120, 240, 41]
+        path: ["mye_model.pth"]
+      
+      - cell: "eos"
+        name: "Eosinophil"
+        color: [166, 59, 99]
+        path: ["eos_model.pth"]
+      
+      - cell: "neu"
+        name: "Neutrophil"
+        color: [178, 128, 204]
+        path: ["neu_model.pth"]
+  
+  # HoverNet output directory
+  hovernet_result_dir: "/path/to/hovernet/result"
+  
+  # MIDOG++ detection result directory
+  midog_result_dir: "/path/to/midog/result"
+
+# Output directory
+output:
+  # Directory to save generated dataset
+  dataset_dir: "/path/to/output/dataset"
+
+# Processing settings
+processing:
+  # MIDOG++ detection confidence thresholds
+  midog_confidence_threshold: 0.75
+  midog_confidence_threshold_low: 0.5
+  
+  # Number of parallel jobs (-1: use all CPUs)
+  # Note: GPU inference is sequential due to memory constraints
+  n_jobs: 1

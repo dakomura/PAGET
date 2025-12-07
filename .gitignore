@@ -1,0 +1,54 @@
+# Paper source files
+*.tex
+*.aux
+*.log
+*.bbl
+*.blg
+*.out
+*.synctex.gz
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Data and model files
+*.pth
+*.pkl
+*.npy
+*.mat
+*.h5
+*.hdf5
+
+# Images (uncomment if needed)
+# *.png
+# *.jpg
+# *.tif
+# *.tiff
+
+# Logs
+logs/
+*.log
+tensorboard/
+
+# OS
+.DS_Store
+Thumbs.db
+
