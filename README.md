@@ -21,9 +21,9 @@ PAGET enables simultaneous segmentation of **13 TME components** from a single e
 
 The core innovation of PAGET is the hierarchical aggregation algorithm that preserves biological relationships during knowledge transfer from multiple specialized teacher models.
 
-### Four-Level Biological Hierarchy
+### Three-Level Biological Hierarchy
 
-Our aggregation follows a four-level hierarchical classification scheme reflecting the natural taxonomy of cellular components:
+Our aggregation follows a three-level hierarchical classification scheme reflecting the natural taxonomy of cellular components:
 
 ```
 Level 1 - Tissue Context
@@ -39,9 +39,7 @@ Level 2 - Major Cell Categories
 Level 3 - Leukocyte Subtypes
 ├── Lymphocytes
 ├── Plasma Cells
-└── Myeloid Cells
-
-Level 4 - Granulocyte Subtypes
+├── Myeloid Cells
 ├── Eosinophils
 └── Neutrophils
 ```
@@ -106,8 +104,7 @@ teachers:
     hierarchy:
       - ["sm", "tum"]           # Level 1: Tissue
       - ["leu", "endo", "rbc"]  # Level 2: Major cells
-      - ["lym", "pls", "mye"]   # Level 3: Leukocyte subtypes
-      - ["eos", "neu"]          # Level 4: Granulocyte subtypes
+      - ["lym", "pls", "mye", "eos", "neu"]   # Level 3: Leukocyte subtypes
     info:
       - cell: "sm"
         name: "Smooth Muscle"
@@ -119,8 +116,7 @@ teachers:
 **Output class IDs (after hierarchical aggregation):**
 - 0: background, 1: stroma, 2: smooth muscle, 3: epithelium
 - 4: leukocyte, 5: endothelium, 6: red blood cells
-- 7: lymphocyte, 8: plasma cell, 9: myeloid cell
-- 10: eosinophil, 11: neutrophil
+- 7: lymphocyte, 8: plasma cell, 9: myeloid cell, 10: eosinophil, 11: neutrophil
 
 #### 2. HoverNet (`.mat` files)
 
@@ -199,8 +195,7 @@ teachers:
     hierarchy:
       - ["sm", "tum"]
       - ["leu", "endo", "rbc"]
-      - ["lym", "pls", "mye"]
-      - ["eos", "neu"]
+      - ["lym", "pls", "mye", "eos", "neu"]
     info:
       # ... cell type configurations (see config.yaml)
   
