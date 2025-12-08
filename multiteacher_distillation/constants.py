@@ -25,11 +25,10 @@ Class ID Definitions:
         13: fib     - Fibroblast
         14: mit     - Mitotic Cell
 
-Four-Level Biological Hierarchy:
+Three-Level Biological Hierarchy:
     Level 1 - Tissue Context:       [sm(2), tum(3)]
     Level 2 - Major Cell Categories: [leu(4), endo(5), rbc(6)]
-    Level 3 - Leukocyte Subtypes:   [lym(7), pls(8), mye(9)]
-    Level 4 - Granulocyte Subtypes: [eos(10), neu(11)]
+    Level 3 - Leukocyte Subtypes:   [lym(7), pls(8), mye(9), eos(10), neu(11)]
 """
 
 # =============================================================================
