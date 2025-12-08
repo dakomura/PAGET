@@ -16,7 +16,7 @@ teachers:
     # Base directory for model files
     modeldir: "/path/to/segpath/models"
     
-    # Four-level biological hierarchy
+    # Three-level biological hierarchy
     # Each level contains cell types that override higher levels
     hierarchy:
       # Level 1 - Tissue Context
@@ -24,9 +24,7 @@ teachers:
       # Level 2 - Major Cell Categories
       - ["leu", "endo", "rbc"]
       # Level 3 - Leukocyte Subtypes
-      - ["lym", "pls", "mye"]
-      # Level 4 - Granulocyte Subtypes
-      - ["eos", "neu"]
+      - ["lym", "pls", "mye", "eos", "neu"]
     
     # Model information for each cell/tissue type
     info:
